@@ -1,0 +1,347 @@
+CSSlay is an interactive visual CSS playground that allows developers to build, experiment with, and understand complex CSS layouts without manually writing every CSS property.
+
+The main idea is simple:
+
+Build layouts visually. Understand CSS practically. Generate clean code automatically.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+16
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Problem Statement
+Developers often struggle with CSS layouts, especially:
+- Understanding Flexbox and CSS Grid.
+- Managing alignment, spacing and positioning.
+- Building responsive layouts for different screen sizes.
+- Debugging complex CSS properties.
+- Understanding how individual CSS properties affect the final layout.
+Most existing playgrounds focus on writing CSS manually rather than providing an interactive visual learning and building experience.
+2. Proposed Solution
+CSSlay provides a visual workspace where users can:
+1. Create elements inside a canvas.
+2. Drag, drop and rearrange elements.
+3. Switch between Flexbox and Grid.
+4. Adjust CSS properties using visual controls.
+5. Preview changes instantly.
+6. Generate corresponding HTML and CSS.
+7. Export the completed layout.
+3. Complete Feature List
+A. Visual Layout Editor
+
+
+
+
+
+
+
+
+grapesjs.com
+
+
+- Interactive canvas.
+- Add and remove elements.
+- Drag-and-drop positioning.
+- Reorder elements.
+- Change element dimensions.
+- Customize backgrounds, borders and spacing.
+- Real-time preview.
+B. Flexbox Playground
+
+
+
+
+
+
+
+
+win-j.com
+
+
+Controls for:
+- display: flex
+- flex-direction
+- justify-content
+- align-items
+- align-content
+- flex-wrap
+- gap
+- flex-grow
+- flex-shrink
+- order
+Users should be able to change properties and immediately see how the layout responds.
+C. CSS Grid Playground
+
+
+
+
+
+
+
+
+pick.tools
+
+
+Features:
+- Grid column and row configuration.
+- grid-template-columns
+- grid-template-rows
+- grid-gap
+- grid-column
+- grid-row
+- Grid item placement.
+- Adjustable track sizes.
+- Visual grid controls.
+D. Responsive Design Preview
+
+
+
+
+
+
+
+
+flownomi.com
+
+
+- Desktop preview.
+- Tablet preview.
+- Mobile preview.
+- Custom viewport dimensions.
+- Responsive CSS generation.
+- Breakpoint management.
+E. Live CSS Generator
+
+
+
+
+
+
+
+
+dev.to
+
+
+- Automatically generate CSS.
+- Generate HTML structure.
+- Live code synchronization.
+- Syntax highlighting.
+- Copy CSS.
+- Copy HTML.
+- Export complete project.
+F. Advanced Features
+Feature	Description
+Undo/Redo	Restore previous changes
+Templates	Ready-made layout designs
+Presets	Preconfigured Flexbox/Grid layouts
+Autosave	Save projects locally
+Load Project	Reopen saved layouts
+Property Guide	Explain CSS properties
+Share Layout	Share layouts through URLs
+Code Export	Download HTML and CSS
+
+
+4. MVP – Minimum Viable Product
+Build these features first.
+MVP development checklist
+Core scope
+
+0 / 10 completed
+
+0%
+
+
+
+[ ] Create interactive layout canvas
+[ ] Add, remove and reorder elements
+[ ] Implement Flexbox controls
+[ ] Implement CSS Grid controls
+[ ] Build real-time preview
+[ ] Generate HTML and CSS automatically
+[ ] Copy generated code
+[ ] Add responsive preview
+[ ] Implement undo and redo
+[ ] Save projects using localStorage
+
+5. Technology Stack
+Technology	Purpose
+Next.js	Frontend framework
+React	UI components
+TypeScript	Type safety
+Tailwind CSS	Styling
+shadcn/ui	UI components
+Zustand	State management
+dnd-kit	Drag and drop
+CodeMirror 6	Code editor
+Lucide React	Icons
+localStorage	Local project persistence
+Vercel	Deployment
+
+Important: Use actual browser CSS Flexbox and Grid for rendering, rather than trying to recreate their layout behavior manually.
+6. System Architecture
+CSSlay UI
+
+Toolbar · Canvas · Property Panel · Code Editor
+
+Zustand Store
+
+Elements · Styles · Layout · Viewport · History
+
+CSS Generator
+
+CSS + HTML
+
+
+Preview Engine
+
+Sandboxed iframe
+
+
+
+Persistence & Export
+
+localStorage · HTML/CSS download · Share URL
+
+
+How it works
+1. User modifies a layout.
+2. Zustand updates the project state.
+3. CSS generator converts the state into CSS.
+4. Preview engine renders the updated layout.
+5. Code editor displays the generated output.
+6. localStorage saves the project.
+The project state should be the single source of truth. This prevents the canvas and generated code from becoming inconsistent.
+7. Suggested UI Design
+Modern Developer Tool
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+12
+
+
+
+
+
+
+
+
+
+
+
+Recommended layout:
+- Left sidebar: Elements, components and templates.
+- Center: Interactive design canvas.
+- Right sidebar: CSS properties and styling controls.
+- Bottom panel: HTML and CSS code editor.
+- Top toolbar: Project name, undo, redo, preview and export.
+Suggested colors:
+- Background: #111318
+- Secondary background: #1B1F27
+- Accent: #8B7CFF
+- Primary text: #F5F5F5
+- Secondary text: #9CA3AF
+8. Suggested Folder Structure
+csslay/
+├── app/
+│   ├── page.tsx
+│   ├── editor/
+│   │   └── page.tsx
+│   └── layout.tsx
+├── components/
+│   ├── canvas/
+│   ├── sidebar/
+│   ├── properties/
+│   ├── code-editor/
+│   ├── preview/
+│   └── toolbar/
+├── store/
+│   └── editor-store.ts
+├── generators/
+│   ├── css-generator.ts
+│   └── html-generator.ts
+├── hooks/
+├── types/
+├── utils/
+└── public/
+
+
+9. Development Roadmap
+Phase	Work
+Phase 1	Project setup and UI
+Phase 2	Canvas and element management
+Phase 3	Flexbox and Grid controls
+Phase 4	CSS generation and live preview
+Phase 5	Responsive preview
+Phase 6	Undo/redo and autosave
+Phase 7	Templates and export
+Phase 8	Testing and deployment
+
+10. What makes CSSlay different?
+The main differentiator should be the connection between visual experimentation and actual CSS understanding.
+- Visual-to-code synchronization.
+- Flexbox and Grid learning through experimentation.
+- Responsive layout testing.
+- Automatically generated clean CSS.
+- Property explanations alongside visual controls.
+- A single workspace for building, learning and debugging layouts.
+11. Final Project Deliverables
+By completion, CSSlay should have:
+- A working visual CSS editor.
+- Flexbox and Grid playgrounds.
+- Responsive preview system.
+- HTML/CSS code generation.
+- Code copy and export.
+- Undo/redo.
+- Local project saving.
+- Modern responsive interface.
+- Deployed application.
